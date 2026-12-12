@@ -31,15 +31,23 @@ const { title } = Astro.props;
         />
         <style>
             section {
-                height: 100%;
+                min-height: 100vh;
+                padding: 20px;
+                text-align: center;
                 display: flex;
                 justify-content: center;
                 align-items: center;
                 flex-direction: column;
+                box-sizing: border-box;
             }
 
             h1 {
                 color: #f5f5f5;
+            }
+
+            img {
+                max-width: 100%;
+                height: auto;
             }
         </style>
 
@@ -53,7 +61,7 @@ const { title } = Astro.props;
         />
         <meta property="og:image" content="/og-image.png" />
 
-        <meta name="viewport" content="width=device-width" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Nighthawks Robotics</title>
     </head>
     <body>

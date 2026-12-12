@@ -22,7 +22,9 @@
     .ReactTags__selected {
         margin: 10px 5px;
         padding: 10px 10px;
-        width: 700px;
+        width: 100%;
+        max-width: 700px;
+        box-sizing: border-box;
         overflow-x: auto;
         white-space: nowrap;
 
@@ -115,7 +117,39 @@
 
 @media only screen and (max-width: 940px) {
     .ReactTags__selected {
-        max-width: 400px;
+        max-width: 100%;
+    }
+
+    .wrapper {
+        overflow-x: auto;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    .selectors {
+        padding: 10px 12px;
+    }
+
+    #teamSelector .ReactTags__tags {
+        min-width: 100%;
+    }
+
+    #teamSelector .ReactTags__tagInput {
+        flex-direction: column;
+    }
+
+    #teamSelector .ReactTags__tagInput button {
+        width: 100%;
+    }
+
+    .gridjs-search input[type=search] {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .gridjs-pagination {
+        flex-direction: column;
+        gap: 10px;
     }
 }
 

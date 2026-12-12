@@ -6,15 +6,26 @@
   --gray-highlight: #c7c7c7;
 }
 
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 html, body {
   margin: 0;
   padding: 0;
   width: 100%;
+  max-width: 100%;
   height: 100%;
+  overflow-x: hidden;
   background: #000000;
   color: #fff;
   font-family: 'Open Sans', sans-serif;
   scroll-behavior: smooth;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
 }
 
 main {
@@ -315,21 +326,205 @@ img.full {
   cursor: pointer;
 }
 
-/* Responsive */
+.segment iframe {
+  max-width: 100%;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+/* Responsive: Tablets & Small Screens */
 @media only screen and (max-width: 940px) {
+  #main-header {
+    padding: 0 1.25rem;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.35));
+  }
+
+  #main-header .logo {
+    margin-left: 0;
+  }
+
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2.5px;
+    background-color: var(--white-primary);
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(8.75px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-8.75px) rotate(-45deg);
+  }
+
+  #main-header nav {
+    display: none;
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: stretch;
+    background-color: rgba(0, 0, 0, 0.95);
+    padding: 1rem 1.5rem 1.5rem;
+    margin-right: 0;
+    z-index: 999;
+  }
+
+  #main-header nav.open {
+    display: flex;
+  }
+
+  #main-header nav li {
+    display: block;
+    width: 100%;
+    padding: 12px 0;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  #main-header nav li:last-child {
+    border-bottom: none;
+    padding-top: 16px;
+  }
+
+  #main-header nav li:hover .dropdown-content {
+    display: none;
+  }
+
+  #main-header nav li.dropdown.open .dropdown-content {
+    display: block;
+  }
+
+  .dropdown-content {
+    position: static;
+    min-width: 100%;
+    background-color: rgba(255, 255, 255, 0.06);
+    margin-top: 8px;
+    padding: 4px 0;
+  }
+
+  .dropdown-content a {
+    padding: 10px 16px;
+  }
+
   .segment, .segment.reverse {
     flex-direction: column;
+    padding: 4vh 5vw;
+    gap: 2rem;
   }
 
   .segment img,
-  .segment iframe {
+  .segment iframe,
+  img#teamPhoto,
+  img#miscPhoto,
+  img.full {
+    width: 100%;
     max-width: 100%;
+    height: auto;
+  }
+
+  .segment iframe {
+    aspect-ratio: 16 / 9;
+  }
+
+  .segment-content {
+    width: 100%;
+  }
+
+  .segment-content h2 {
+    font-size: 2rem;
+  }
+
+  .section_header {
+    font-size: 2.1rem;
+    padding: 0 1rem;
   }
 
   .footer-items {
     justify-content: center;
+    align-items: center;
+    text-align: center;
     flex-direction: column;
-    display: flex;
-    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 0 20px;
+  }
+
+  .footer-item {
+    align-items: center;
+  }
+
+  .footer-disclaimer {
+    padding: 0 16px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Responsive: Phones */
+@media only screen and (max-width: 600px) {
+  .segment, .segment.reverse {
+    padding: 28px 18px;
+    gap: 1.5rem;
+  }
+
+  .segment-content h2 {
+    font-size: 1.65rem;
+  }
+
+  .section_header {
+    font-size: 1.75rem;
+  }
+
+  #sponsorSection {
+    padding: 24px 16px;
+    gap: 24px;
+  }
+
+  #sponsorLogos {
+    gap: 24px;
+  }
+
+  #sponsorLogos img {
+    width: 130px;
+  }
+
+  .sponsor-thanks {
+    padding: 16px 20px;
+    width: 100%;
+  }
+
+  .sponsor-thanks p {
+    font-size: 1.2rem;
+  }
+
+  #contactform input,
+  #contactform textarea,
+  #contactform button {
+    margin: 5px 0;
+    width: 100%;
   }
 }

@@ -29,6 +29,8 @@ const { title, subtitle, imageUrl, buttonText, buttonTargetId } = Astro.props;
   min-height: 100vh; /* full viewport height */
   font-family: 'Open Sans', sans-serif;
   position: relative;
+  overflow-x: hidden;
+  box-sizing: border-box;
 }
 
 .hero-text {
@@ -59,6 +61,7 @@ const { title, subtitle, imageUrl, buttonText, buttonTargetId } = Astro.props;
 .hero-image img {
   margin-top: 50px;
   width: 750px;
+  max-width: 100%;
   height: auto;
   object-fit: cover;
   display: block;
@@ -73,5 +76,60 @@ const { title, subtitle, imageUrl, buttonText, buttonTargetId } = Astro.props;
   height: 15px;
   border-bottom: 3px solid var(--white-primary);
   border-right: 3px solid var(--white-primary);
+}
+
+/* Tablet */
+@media only screen and (max-width: 1024px) {
+  .hero-section {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 95px 5vw 60px;
+    gap: 2rem;
+  }
+
+  .hero-text {
+    max-width: 100%;
+    padding-left: 0;
+    margin-right: 0;
+  }
+
+  .hero-text h1 {
+    font-size: 2.4rem;
+  }
+
+  .hero-image {
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-image img {
+    margin-top: 0;
+    width: 100%;
+    max-width: 520px;
+  }
+}
+
+/* Phone */
+@media only screen and (max-width: 600px) {
+  .hero-section {
+    padding: 85px 1.25rem 55px;
+    gap: 1.5rem;
+  }
+
+  .hero-text h1 {
+    font-size: 1.9rem;
+  }
+
+  .hero-text p {
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+  }
+
+  .hero-image img {
+    max-width: 100%;
+  }
 }
 </style>

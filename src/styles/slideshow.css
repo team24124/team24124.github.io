@@ -29,3 +29,10 @@ iframe {
     height: auto;
     aspect-ratio: 1440 / 839;
 }
+
+@media only screen and (max-width: 940px) {
+    div#nav,
+    iframe {
+        width: 92%;
+    }
+}
